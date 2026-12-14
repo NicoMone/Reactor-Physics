@@ -9,7 +9,7 @@
         H =  D^(-1) * E
         q = D^(-1) * s
 '''
-
+import os
 import numpy as np
 
 def jacobi(A, S):
@@ -28,22 +28,26 @@ def jacobi(A, S):
     # Iterazione fino alla convergenza
     tol = 1e-10
     max_iter = 1000
-    for _ in range(max_iter):
+    for k in range(max_iter+1):
         phi_new = H @ phi + q
         if np.linalg.norm(phi_new - phi, ord=np.inf) < tol:
             break
         phi = phi_new.copy()
-    
-    return phi
+
+    rho = np.max(np.abs(np.linalg.eigvals(H)))
+    return phi, k, rho
 
 
 # Lettura del file: prime n colonne -> A, ultima colonna -> S
-dati = np.loadtxt("thomas_sistema.txt", dtype=float)
+percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jacobi_sistema.txt")
+dati = np.loadtxt(percorso, dtype=float)
 n = dati.shape[0] # numero di righe = equazioni
 A = dati[:, :n]
 S = dati[:, n]
 
-phi = jacobi(A, S)
+phi, k, rho = jacobi(A, S)
 
 print("Soluzione (Jacobi):", phi)
 print("Verifica np.linalg.solve:", np.linalg.solve(A, S))
+
+print(f"\nRaggio spettrale di H: {rho:.4f}")

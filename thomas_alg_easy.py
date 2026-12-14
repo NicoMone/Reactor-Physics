@@ -14,6 +14,7 @@ Esempio di file "sistema.txt":
 0 0 4 5 4       # a_42 a_42 a_43 a_44 s_4
 """
 
+import os
 import numpy as np
 
 """
@@ -56,7 +57,8 @@ def thomas(A, S):
 
 
 # Lettura del file: prime n colonne -> A, ultima colonna -> S
-dati = np.loadtxt("thomas_sistema.txt", dtype=float)
+percorso = os.path.join(os.path.dirname(os.path.abspath(__file__)), "thomas_sistema.txt")
+dati = np.loadtxt(percorso, dtype=float)
 n = dati.shape[0] # numero di righe = equazioni
 A = dati[:, :n]
 S = dati[:, n]

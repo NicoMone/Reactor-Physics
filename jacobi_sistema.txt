@@ -1,0 +1,7 @@
+# Matrice di input per risoluzione di A*phi=s con metodo di Jacobi
+# riga i formattata come: a_i2 a_i2 a_i3 a_i4 s_i
+2 1 -3 7 3 1       
+3 5 1 8 -2 -1      
+-3 1 3 1 1 3       
+-2 9 4 5 4 4 
+2 3 -1 4 3 8
